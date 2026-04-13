@@ -266,6 +266,7 @@ def generate_mask(
     slm: SlmParams,
     beam: BeamParams,
     ell: int,
+    use_vortex: bool = True,
     sft_x_m: float = 0.0,
     sft_y_m: float = 0.0,
     axis_rotation_deg: float = 0.0,
@@ -290,20 +291,22 @@ def generate_mask(
         slm, force_zero=force_zero, aperture_radius_m=aperture_radius_m
     )
 
-    vortex = make_vortex_phase(
-        coords,
-        ell,
-        sft_x=sft_x_m,
-        sft_y=sft_y_m,
-        axis_rotation_deg=axis_rotation_deg,
-        phase_offset_deg=phase_offset_deg,
-        alpha=alpha,
-        beta=beta,
-    )
-    if aperture_radius_m is not None:
-        vortex = vortex * make_circular_aperture(
-            coords, aperture_radius_m, sft_x_m=sft_x_m, sft_y_m=sft_y_m
+    vortex = np.zeros_like(coords.X, dtype=np.float64)
+    if use_vortex:
+        vortex = make_vortex_phase(
+            coords,
+            ell,
+            sft_x=sft_x_m,
+            sft_y=sft_y_m,
+            axis_rotation_deg=axis_rotation_deg,
+            phase_offset_deg=phase_offset_deg,
+            alpha=alpha,
+            beta=beta,
         )
+        if aperture_radius_m is not None:
+            vortex = vortex * make_circular_aperture(
+                coords, aperture_radius_m, sft_x_m=sft_x_m, sft_y_m=sft_y_m
+            )
 
     steer = None
     if use_forked:

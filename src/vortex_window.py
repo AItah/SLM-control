@@ -72,6 +72,10 @@ class VortexWindow(QtWidgets.QWidget):
         vortex_layout = QtWidgets.QGridLayout(vortex_group)
         r = 0
 
+        self.chk_use_vortex = QtWidgets.QCheckBox("Include vortex mask")
+        self.chk_use_vortex.setChecked(True)
+        self.chk_use_vortex.setToolTip("Include the vortex term in the generated mask.")
+
         self.dsb_wavelength_nm = QtWidgets.QDoubleSpinBox()
         self.dsb_wavelength_nm.setRange(200.0, 2000.0)
         self.dsb_wavelength_nm.setDecimals(3)
@@ -123,6 +127,9 @@ class VortexWindow(QtWidgets.QWidget):
         self.dsb_beta.setDecimals(2)
         self.dsb_beta.setValue(1.0)
         self.dsb_beta.setToolTip("Y-axis scaling (beta).")
+
+        vortex_layout.addWidget(self.chk_use_vortex, r, 0, 1, 4)
+        r += 1
 
         vortex_layout.addWidget(QtWidgets.QLabel("Wavelength:"), r, 0)
         vortex_layout.addWidget(self.dsb_wavelength_nm, r, 1)
@@ -566,6 +573,7 @@ class VortexWindow(QtWidgets.QWidget):
             slm=slm,
             beam=beam,
             ell=ell,
+            use_vortex=self.chk_use_vortex.isChecked(),
             sft_x_m=sft_x_m,
             sft_y_m=sft_y_m,
             axis_rotation_deg=axis_rotation_deg,
@@ -650,6 +658,7 @@ class VortexWindow(QtWidgets.QWidget):
         self.ed_calib.setText(settings.value("calib_path", ""))
         self.dsb_wavelength_nm.setValue(float(settings.value("wavelength_nm", 775.0)))
         self.spin_ell.setValue(int(settings.value("ell", 1)))
+        self.chk_use_vortex.setChecked(bool(settings.value("use_vortex", True, bool)))
         self.dsb_offset_x_mm.setValue(float(settings.value("offset_x_mm", 0.0)))
         self.dsb_offset_y_mm.setValue(float(settings.value("offset_y_mm", 0.0)))
         self.dsb_aperture_mm.setValue(float(settings.value("aperture_mm", 0.0)))
@@ -692,6 +701,7 @@ class VortexWindow(QtWidgets.QWidget):
         settings.setValue("calib_path", self.ed_calib.text().strip())
         settings.setValue("wavelength_nm", float(self.dsb_wavelength_nm.value()))
         settings.setValue("ell", int(self.spin_ell.value()))
+        settings.setValue("use_vortex", self.chk_use_vortex.isChecked())
         settings.setValue("offset_x_mm", float(self.dsb_offset_x_mm.value()))
         settings.setValue("offset_y_mm", float(self.dsb_offset_y_mm.value()))
         settings.setValue("aperture_mm", float(self.dsb_aperture_mm.value()))
