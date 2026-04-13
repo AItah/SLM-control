@@ -566,7 +566,7 @@ class VortexWindow(QtWidgets.QWidget):
 
         calib_mask = None
         calib_path = self.ed_calib.text().strip()
-        if calib_path:
+        if calib_path and Path(calib_path).is_file():
             calib_mask = load_calibration_mask(calib_path)
 
         result = generate_mask(
