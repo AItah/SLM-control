@@ -24,7 +24,7 @@ The phase singularity at $r=0$ forces destructive interference at the center, fo
 ## 2) Why Does It Produce a Donut?
 
 The helical phase means the wavefront has a $2\pi \ell$ phase winding around the center.  
-At the center, the phase is undefined → the field cancels → **zero intensity**.  
+At the center, the phase is undefined -> the field cancels -> **zero intensity**.  
 Energy is pushed into a ring, forming the donut.
 
 The donut radius depends on:
@@ -41,11 +41,20 @@ Higher $\ell$ means more phase winding and a **larger dark core**:
 
 - $\ell = 1$: small donut.
 - $\ell = 2$: larger donut.
-- Larger $\ell$ → wider ring.
+- Larger $\ell$ -> wider ring.
 
 ### Offsets (X/Y)
 Shifts the vortex center relative to the optical axis.  
 Used for alignment when the donut is not centered on the camera.
+
+### Phase offset (deg)
+Shifts the vortex phase seam without changing the intensity pattern.  
+Useful for diagnostics and troubleshooting.
+
+### Shape correction (Rotation / Alpha / Beta)
+Applies a rotated, anisotropic scaling to the vortex coordinates:  
+- **Rotation** rotates the axes used for scaling.  
+- **Alpha / Beta** scale the X/Y axes (useful for correcting elliptical donuts).
 
 ### Aperture
 Applies a circular aperture:

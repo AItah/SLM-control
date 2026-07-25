@@ -8,6 +8,10 @@
 - Zernike physics: `Docs/Zernike_Physics.md`
 - Recommended format for web-based docs: Markdown source + static site generator (e.g., MkDocs) so it can be viewed locally or hosted.
 
+## Notes
+- Donut Optimization supports Shift/Shape/Astig/Coma/Spherical scans; Shape optimizes the vortex alpha/beta/rotation parameters.
+- User settings are saved as INI files under `settings/` in the project root.
+
 ## installation
 - install packages
 1. run prepare_requirements_for_pip.py

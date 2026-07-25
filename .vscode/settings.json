@@ -26,6 +26,15 @@
   "editor.guides.indentation": true,
   "editor.guides.highlightActiveIndentation": true,
 
+
   "python.terminal.activateEnvironment": true,
   "python.terminal.activateEnvInCurrentTerminal": true,
+
+  "terminal.integrated.shellIntegration.enabled": false,
+  
+    "python.defaultInterpreterPath": ".venv\\Scripts\\python",
+  "terminal.integrated.env.windows": {
+    "VIRTUAL_ENV": "${workspaceFolder}\\.venv",
+    "PATH": "${workspaceFolder}\\.venv\\Scripts;${env:PATH}"
+  },
 }

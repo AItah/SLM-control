@@ -66,6 +66,8 @@ $$
 \phi_{\text{total}} = \phi_{\text{vortex}} + \phi_{\text{steer}} + \phi_{\text{corr}}
 $$
 
+In this project, $\phi_{\text{vortex}}$ already includes any phase offset and shape scaling (alpha/beta/rotation) set in the Vortex Generator.
+
 By tuning $c_n^m$, the algorithm compensates for aberrations and improves:
 - Donut symmetry
 - Dark core depth
@@ -94,4 +96,3 @@ Applying Zernike corrections restores symmetry and maximizes the contrast ratio 
   `Docs/images/coma_correction.png`
 - Spherical vs corrected  
   `Docs/images/spherical_correction.png`
-

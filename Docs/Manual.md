@@ -68,6 +68,9 @@ Generate vortex masks and optionally apply steering or Zernike corrections.
 - **Offset X/Y (mm)**: Mask center offsets.
 - **Aperture radius (mm)**: Optional circular aperture.
 - **Force pixel-zero center**: Snap vortex center to an integer pixel.
+- **Phase offset (deg)**: Shifts the vortex phase seam (diagnostic; intensity is unchanged).
+- **Rotation (deg)**: Rotates the axes used for shape correction.
+- **Alpha / Beta**: X/Y scaling (anamorphic correction) to compensate elliptical donuts.
 
 ### Calibration
 - **Calibration mask**: Optional external calibration mask path.
@@ -134,24 +137,29 @@ Guided workflow to align the donut pattern and optimize parameters.
 - **Clear**: Clear manual selections (dark spot + circle).
 
 ### Scan Settings
-- **X/Y range ±**: Kept for compatibility; fast search uses step size and directions.
-- **X/Y step**: Base step sizes for the scan.
+- **X/Y range +/-**: Used to seed the starting point for Shift/Astig/Coma; fast search is not bounded by this range.
+- **X/Y step**: Base step sizes for Shift/Astig/Coma scans (mm).
+- **Alpha step**: Step size for Shape scan (alpha, unitless).
+- **Beta step**: Step size for Shape scan (beta, unitless).
+- **Rotation step**: Step size for Shape scan (axis rotation, degrees).
 - **Settle time**: Wait time after updating the SLM.
 - **SLM slot**: Slot used for mask updates during scanning.
 - **Angles**: Number of direction angles to test (also used for debug angle lines).
-- **Fast min step**: Minimum allowed step size.
+- **Fast min step**: Minimum allowed step scale (applies to X/Y or Alpha/Beta/Rotation).
 - **Shrink factor**: Step reduction factor each time the search tightens.
 
 ### Scan Modes (multi-select)
 Select one or more modes to run sequentially in this order:
 1. **Shift**
-2. **Astigmatism**
-3. **Coma**
-4. **Spherical**
+2. **Shape**
+3. **Astigmatism**
+4. **Coma**
+5. **Spherical**
 
 Reset behavior:
 - If multiple modes are selected and **Shift** is included: offsets + all Zernike values are reset to zero before scanning.
 - If multiple modes are selected and **Shift** is NOT included: Zernike values reset to zero; offsets are preserved.
+- Shape parameters (alpha/beta/rotation) are **not** auto-reset; they start from the current Vortex Generator values.
 - If only one mode is selected: no reset is performed.
 
 ### Execution
@@ -159,6 +167,7 @@ Reset behavior:
 - **Stop**: Cancels current scan.
 - **Progress**: Progress indicator.
 - **Log**: Detailed output of scan steps and costs.
+- **CSV output**: Each scan saves `donut_scan_YYYYMMDD_HHMMSS.csv` in the project root.
 
 ### Debug View
 - **Enable debug view**: Enable debug plots during scanning.
@@ -173,7 +182,7 @@ Visual and numeric diagnostics for a single frame or scan step.
 - **Circle crop (masked)**: The cropped donut region (outside circle masked).
 - **Angle lines**: The sampled directions (yellow lines, red first line).
 - **Cross-section**: Intensity profile along the first line.
-- **Debug data**: Numeric values such as center, radius, cost, thresholds, dark spot metrics, and spherical ratio values.
+- **Debug data**: Center/radius, filter threshold, cost, dark-spot metrics, and (for spherical) noise and contrast ratio values.
 
 ---
 
@@ -191,7 +200,7 @@ Visual and numeric diagnostics for a single frame or scan step.
 4. Select only **Shift** if you want offset optimization only.
 
 ### Multi-Mode Optimization
-1. Select multiple scan modes (Shift → Astig → Coma → Spherical).
+1. Select multiple scan modes (Shift -> Shape -> Astig -> Coma -> Spherical).
 2. Click **Start**; each mode will run in order.
 
 ---
@@ -199,3 +208,5 @@ Visual and numeric diagnostics for a single frame or scan step.
 ## Notes
 - Settings (window positions and control values) are persisted in `settings/`.
 - The fast search uses directional steps aligned to the angle lines.
+- During scanning, the dark spot is re-detected and the circle center follows the updated position.
+

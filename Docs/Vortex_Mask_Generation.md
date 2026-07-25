@@ -14,41 +14,60 @@ $$
 
 Where:
 - $\Delta x, \Delta y$ are pixel pitches (meters).
-- $(x_0, y_0)$ is the chosen center (including offset).
-
-The polar coordinates are:
-
-$$
-r = \sqrt{x^2 + y^2}, \quad \theta = \tan^{-1}(y/x)
-$$
+- $(x_0, y_0)$ is the chosen center.
 
 ---
 
-## 2) Base Vortex Phase
+## 2) Vortex Phase (Offsets + Shape Parameters)
 
-The core helical phase:
+The vortex phase is built from a shifted, rotated, and scaled coordinate system.
 
-$$
-\phi_{\text{vortex}}(r,\theta) = \ell \theta
-$$
-
-This is converted to phase values and wrapped into $[0, 2\pi)$.
-
----
-
-## 3) Offsets
-
+### Offsets
 Offsets shift the vortex center:
 
 $$
-x \leftarrow x - x_{\text{offset}}, \quad y \leftarrow y - y_{\text{offset}}
+x' = x - x_{\text{offset}}, \quad y' = y - y_{\text{offset}}
 $$
 
-This is how **Shift** optimization moves the dark spot relative to the donut.
+### Axis rotation
+A rotation aligns the axes used for shape correction:
+
+$$
+\begin{aligned}
+ x_{\text{rot}} &= x'\cos\phi + y'\sin\phi \\ 
+ y_{\text{rot}} &= -x'\sin\phi + y'\cos\phi
+\end{aligned}
+$$
+
+### Anamorphic scaling (alpha/beta)
+The angular coordinate is computed with separate X/Y scaling:
+
+$$
+\theta = \tan^{-1}\!\left(\frac{\beta\,y_{\text{rot}}}{\alpha\,x_{\text{rot}}}\right)
+$$
+
+Where $\alpha$ and $\beta$ are unitless scale factors.
+
+### Phase offset
+A phase offset shifts the branch cut location:
+
+$$
+\theta' = \theta - \theta_{\text{offset}}
+$$
+
+### Final vortex phase
+
+$$
+\phi_{\text{vortex}} = \ell\,\theta'
+$$
+
+Notes:
+- $\phi$ (axis rotation) and $\theta_{\text{offset}}$ are in degrees in the UI.
+- The phase offset does not change the intensity profile; it only shifts the phase seam.
 
 ---
 
-## 4) Steering (Fork Grating / Tilt)
+## 3) Steering (Fork Grating / Tilt)
 
 Steering adds a linear phase:
 
@@ -68,7 +87,7 @@ $$
 
 ---
 
-## 5) Aperture
+## 4) Aperture
 
 An optional circular aperture clips the mask:
 
@@ -88,7 +107,7 @@ $$
 
 ---
 
-## 6) Zernike Corrections
+## 5) Zernike Corrections
 
 If enabled, Zernike phase corrections are added:
 
@@ -100,7 +119,7 @@ Where $c_n$ are the astigmatism, coma, and spherical coefficients.
 
 ---
 
-## 7) Final SLM Encoding
+## 6) Final SLM Encoding
 
 The phase is mapped to the SLM integer range:
 
@@ -109,6 +128,16 @@ $$
 $$
 
 Where $c_{2\pi}$ is the **c2pi2unit** scaling parameter.
+
+---
+
+## 7) Calibration Mask (Optional)
+
+If a calibration mask is provided, it is added to the generated mask modulo $c_{2\pi}$:
+
+$$
+\text{mask} \leftarrow (\text{mask} + \text{calib}) \bmod c_{2\pi}
+$$
 
 ---
 
@@ -122,4 +151,3 @@ Where $c_{2\pi}$ is the **c2pi2unit** scaling parameter.
   `Docs/images/steering_phase.png`
 - Aperture masking example  
   `Docs/images/aperture_mask.png`
-
