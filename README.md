@@ -13,6 +13,11 @@
 - User settings are saved as INI files under `settings/` in the project root.
 
 ## installation
+- upgrade pip: 
+```
+python.exe -m pip install --upgrade pip
+```
+
 - install packages
 1. run prepare_requirements_for_pip.py
 ```

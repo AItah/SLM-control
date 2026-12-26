@@ -1549,6 +1549,8 @@ def main():
     control_window = SlmControlWindow(store, params_window, vortex_window, camera_window)
     vortex_window.set_slm_control(control_window)
     vortex_window.set_camera_window(camera_window)
+    from matlab_control import install_matlab_control
+    install_matlab_control(control_window)
     control_window.show()
 
     app.aboutToQuit.connect(control_window.shutdown)
